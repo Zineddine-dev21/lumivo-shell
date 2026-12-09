@@ -103,8 +103,8 @@ export const routes: Routes = [
                 path: 'dashboard',
                 canActivate: [dashboardAccessGuard],
                 loadComponent: () =>
-                    import('@iptvnator/workspace/dashboard/feature').then(
-                        (c) => c.WorkspaceDashboardRailsComponent
+                    import('./nova-dashboard-route.component').then(
+                        (c) => c.NovaDashboardRouteComponent
                     ),
             },
             {

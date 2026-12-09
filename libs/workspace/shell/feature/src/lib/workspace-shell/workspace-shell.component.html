@@ -2,6 +2,7 @@
 
 <div
     class="workspace-shell"
+    [class.nova-phone]="nova.active()"
     appPlaylistDropZone
     #dropZone="playlistDropZone"
     [appTrafficLightsClearance]="facade.isMacOS"
@@ -18,6 +19,7 @@
          visually obscured controls behind the backdrop. isOpen can only be
          true at phone width (the toggle is CSS-hidden above it and the
          service closes on viewport growth), so desktop is never inerted. -->
+    @if (!nova.active()) {
     <app-workspace-shell-rail
         [attr.inert]="drawerOpen ? '' : null"
         [isMacOS]="facade.isMacOS"
@@ -28,7 +30,9 @@
         [railProviderClass]="facade.railProviderClass()"
         [isSettingsRoute]="facade.isSettingsRoute()"
     />
+    }
 
+    @if (!nova.active()) {
     <app-workspace-shell-header
         #workspaceHeader
         [attr.inert]="drawerOpen ? '' : null"
@@ -67,6 +71,7 @@
         (downloadsRequested)="facade.openDownloadsShortcut()"
         (accountInfoForPlaylistRequested)="facade.openAccountInfoFor($event)"
     />
+    }
 
     <!-- The content frame slides to make room for the context panel
          instead of jumping (see LayoutSlideDirective). -->
@@ -150,5 +155,9 @@
                 />
             </footer>
         }
+    }
+
+    @if (nova.active()) {
+        <app-nova-tab-bar class="nova-tab-bar" />
     }
 </div>

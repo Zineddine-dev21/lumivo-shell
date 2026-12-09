@@ -6,6 +6,7 @@
 @use './settings-theme';
 @use './cover-size';
 @use '../../../libs/ui/styles/breakpoints' as bp;
+@use './nova-phone';
 
 // ─── Tailwind CSS ─────────────────────────────────────────────────────────────
 // Preflight is disabled in tailwind.config.js to avoid conflicts with

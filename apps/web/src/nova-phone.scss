@@ -1,0 +1,21 @@
+// NOVA phone design tokens. Only active in the phone shell (html.nova-phone).
+html.nova-phone {
+    --nova-ink: #0a0b0f;
+    --nova-surface: #14161c;
+    --nova-raised: #1f232c;
+    --nova-nav: #0f1116;
+    --nova-text: #f4f5f7;
+    --nova-muted: #9aa0ad;
+    --nova-gold: #ffb547;
+    --nova-line: rgba(255, 255, 255, 0.06);
+    --nova-error: #ff8378;
+    color-scheme: dark;
+    --app-shell-bg: var(--nova-ink);
+    --app-selection-color: var(--nova-gold);
+
+    body,
+    app-root {
+        background: var(--nova-ink);
+        color: var(--nova-text);
+    }
+}

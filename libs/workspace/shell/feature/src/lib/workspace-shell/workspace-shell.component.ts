@@ -36,7 +36,11 @@ import { WorkspaceShellSearchService } from './services/workspace-shell-search.s
 import { WorkspaceBackGesturesService } from '../workspace-back-gestures/workspace-back-gestures.service';
 import { WorkspaceKeyboardShortcutsService } from '../workspace-keyboard-shortcuts/workspace-keyboard-shortcuts.service';
 import { WorkspaceLiveCategoriesPopoverService } from '../workspace-live-categories-popover/workspace-live-categories-popover.service';
-import { WorkspaceShellContextDrawerService } from '@iptvnator/workspace/shell/util';
+import {
+    NovaPhoneModeService,
+    WorkspaceShellContextDrawerService,
+} from '@iptvnator/workspace/shell/util';
+import { NovaTabBarComponent } from '../nova/nova-tab-bar.component';
 import { LIVE_CATEGORIES_POPOVER } from '@iptvnator/portal/shared/util';
 
 @Component({
@@ -45,6 +49,7 @@ import { LIVE_CATEGORIES_POPOVER } from '@iptvnator/portal/shared/util';
         CdkTrapFocus,
         ExternalPlaybackDockComponent,
         LayoutSlideDirective,
+        NovaTabBarComponent,
         TranslatePipe,
         PlaylistDropOverlayComponent,
         PlaylistDropZoneDirective,
@@ -83,6 +88,7 @@ export class WorkspaceShellComponent {
     readonly facade = inject(WorkspaceShellFacade);
     readonly keyboardShortcuts = inject(WorkspaceKeyboardShortcutsService);
     readonly contextDrawer = inject(WorkspaceShellContextDrawerService);
+    readonly nova = inject(NovaPhoneModeService);
     private readonly mpvOverlayVisibility = inject(
         EmbeddedMpvOverlayVisibilityService
     );

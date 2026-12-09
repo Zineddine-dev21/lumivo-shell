@@ -1,0 +1,82 @@
+<div class="nh">
+    <header class="nh-top">
+        <h1>Home</h1>
+        <button type="button" class="nh-add" (click)="addPlaylist()" aria-label="Add playlist">
+            <mat-icon>add</mat-icon>
+        </button>
+    </header>
+
+    @if (empty()) {
+        <section class="nh-empty">
+            <mat-icon aria-hidden="true">live_tv</mat-icon>
+            <h2>Add your first playlist</h2>
+            <p>Paste a web link, pick a file or sign in with your account to start watching.</p>
+            <button type="button" class="nh-cta" (click)="addPlaylist()">Add playlist</button>
+        </section>
+    } @else {
+        @if (continueItems().length) {
+            <section>
+                <h2>Continue watching</h2>
+                <div class="nh-rail">
+                    @for (item of continueItems(); track item.playlist_id + '/' + item.id) {
+                        <button type="button" class="nh-card" (click)="openRecent(item)">
+                            <span class="nh-poster">
+                                @if (item.poster_url) {
+                                    <img [src]="item.poster_url" alt="" loading="lazy" />
+                                } @else {
+                                    <b>{{ initial(item.title) }}</b>
+                                }
+                            </span>
+                            <span class="nh-name">{{ item.title }}</span>
+                            <span class="nh-sub">{{ label(item.playlist_name) }}</span>
+                        </button>
+                    }
+                </div>
+            </section>
+        }
+
+        @if (favoriteLive().length) {
+            <section>
+                <h2>Live now on your favorites</h2>
+                <div class="nh-list">
+                    @for (item of favoriteLive(); track item.playlist_id + '/' + item.id) {
+                        <button type="button" class="nh-row" (click)="openFavorite(item)">
+                            <span class="nh-logo">
+                                @if (item.poster_url) {
+                                    <img [src]="item.poster_url" alt="" loading="lazy" />
+                                } @else {
+                                    <b>{{ initial(item.title) }}</b>
+                                }
+                            </span>
+                            <span class="nh-meta">
+                                <span class="nh-name">{{ item.title }}</span>
+                                <span class="nh-sub">{{ label(item.playlist_name) }}</span>
+                            </span>
+                            <mat-icon aria-hidden="true">chevron_right</mat-icon>
+                        </button>
+                    }
+                </div>
+            </section>
+        }
+
+        <section>
+            <h2>Your playlists</h2>
+            <div class="nh-list">
+                @for (p of playlists(); track p._id) {
+                    <button type="button" class="nh-row" (click)="openPlaylist(p)">
+                        <span class="nh-logo"><b>{{ initial(label(p.title)) }}</b></span>
+                        <span class="nh-meta">
+                            <span class="nh-name">{{ label(p.title) }}</span>
+                            <span class="nh-sub">{{ kind(p) }}@if (p.count) { · {{ p.count }} channels }</span>
+                        </span>
+                        <mat-icon aria-hidden="true">chevron_right</mat-icon>
+                    </button>
+                }
+                <button type="button" class="nh-row nh-addrow" (click)="addPlaylist()">
+                    <span class="nh-logo"><mat-icon>add</mat-icon></span>
+                    <span class="nh-meta"><span class="nh-name">Add playlist</span></span>
+                </button>
+            </div>
+        </section>
+    }
+</div>

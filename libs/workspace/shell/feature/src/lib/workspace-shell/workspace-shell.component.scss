@@ -266,3 +266,24 @@ app-workspace-shell-context-sidebar {
         grid-row: 4;
     }
 }
+
+// NOVA phone shell: no rail or header, content fills the screen, tab bar below.
+.workspace-shell.nova-phone {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+
+    .workspace-body {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .workspace-now-playing {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .nova-tab-bar {
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
