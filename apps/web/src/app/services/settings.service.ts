@@ -1,5 +1,6 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { effect, inject, Injectable, signal, untracked } from '@angular/core';
 import { StorageMap } from '@ngx-pwa/local-storage';
+import { NovaPhoneModeService } from '@iptvnator/workspace/shell/util';
 import { Observable } from 'rxjs';
 import {
     normalizeSystemTheme,
@@ -23,6 +24,7 @@ type LegacyMediaQueryList = MediaQueryList & {
 })
 export class SettingsService {
     private storage = inject(StorageMap);
+    private novaPhone = inject(NovaPhoneModeService);
     private readonly systemThemeMediaQuery =
         typeof window !== 'undefined' && 'matchMedia' in window
             ? window.matchMedia('(prefers-color-scheme: dark)')
@@ -38,7 +40,16 @@ export class SettingsService {
         light: Theme.LightTheme as Theme,
         dark: Theme.DarkTheme as Theme,
     };
+    private lastRequestedTheme: Theme = Theme.LightTheme;
     private accent: ThemeAccent | null = null;
+
+    constructor() {
+        // The phone bridge can register after the first theme is applied.
+        effect(() => {
+            this.novaPhone.active();
+            untracked(() => this.applyResolvedTheme(this.lastRequestedTheme));
+        });
+    }
     private accentTokens?: typeof import('./theme-accent-tokens');
 
     /** The preset on screen; "System" resolves to light or dark. */
@@ -94,7 +105,11 @@ export class SettingsService {
     }
 
     private applyResolvedTheme(selectedTheme: Theme): void {
-        const preset = resolveThemePreset(selectedTheme);
+        this.lastRequestedTheme = selectedTheme;
+        // The NOVA phone interface is dark-only (OLED base + NOVA tokens).
+        const preset = resolveThemePreset(
+            this.novaPhone.active() ? Theme.BlackOledTheme : selectedTheme
+        );
         const body = document.body;
         body.dataset['appTheme'] = preset.id;
         // Shared component styles, including the resize handles, use an

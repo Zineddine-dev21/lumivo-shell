@@ -19,3 +19,39 @@ html.nova-phone {
         color: var(--nova-text);
     }
 }
+
+// Re-colour the dark OLED base with the NOVA palette (higher specificity than
+// the theme classes on body).
+html.nova-phone body {
+    --app-shell-bg: var(--nova-ink);
+    --app-rail-bg: var(--nova-nav);
+    --app-header-bg: var(--nova-nav);
+    --app-content-bg: var(--nova-ink);
+    --app-widget-bg: var(--nova-surface);
+    --app-widget-header-bg: var(--nova-surface);
+    --app-card-hover-bg: var(--nova-raised);
+    --app-heading-color: var(--nova-text);
+    --app-on-surface: var(--nova-text);
+    --app-body-color: var(--nova-muted);
+    --app-muted-color: var(--nova-muted);
+    --app-selection-color: var(--nova-gold);
+    --app-selection-text-color: var(--nova-gold);
+    --app-selection-on-color: #1a1205;
+    --app-focus-ring: var(--nova-gold);
+    --app-search-bg: var(--nova-surface);
+    --app-search-border: transparent;
+
+    --mat-sys-primary: var(--nova-gold);
+    --mat-sys-on-primary: #1a1205;
+    --mat-sys-primary-container: #3a2a0c;
+    --mat-sys-on-primary-container: #ffddb0;
+    --mat-sys-surface: var(--nova-ink);
+    --mat-sys-background: var(--nova-ink);
+    --mat-sys-surface-container: var(--nova-surface);
+    --mat-sys-surface-container-low: var(--nova-surface);
+    --mat-sys-surface-container-high: var(--nova-raised);
+    --mat-sys-surface-container-highest: var(--nova-raised);
+    --mat-sys-on-surface: var(--nova-text);
+    --mat-sys-on-surface-variant: var(--nova-muted);
+    background: var(--nova-ink);
+}

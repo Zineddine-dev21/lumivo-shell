@@ -203,6 +203,7 @@ function isInsideScrollableRegion(
 
 @Component({
     selector: 'app-video-player',
+    host: { '[class.has-active-channel]': '!!activeChannel()' },
     imports: [
         AsyncPipe,
         AudioPlayerComponent,

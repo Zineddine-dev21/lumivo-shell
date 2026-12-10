@@ -32,7 +32,7 @@
     />
     }
 
-    @if (!nova.active()) {
+    @if (!(nova.active() && facade.isDashboardRoute())) {
     <app-workspace-shell-header
         #workspaceHeader
         [attr.inert]="drawerOpen ? '' : null"

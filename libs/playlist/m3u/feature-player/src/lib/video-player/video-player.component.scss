@@ -149,3 +149,20 @@
 }
 
 @include guide.dock;
+
+// NOVA phone: with no channel selected the list is the screen (the empty
+// player pane only wastes half the display). Once a channel is playing the
+// original player-over-list layout applies.
+:host-context(html.nova-phone) {
+    &:not(.has-active-channel) {
+        .content-container {
+            display: none;
+        }
+
+        .sidebar {
+            height: 100%;
+            flex: 1;
+            border-top: none;
+        }
+    }
+}
