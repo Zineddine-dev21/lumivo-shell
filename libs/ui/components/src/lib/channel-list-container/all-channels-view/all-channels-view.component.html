@@ -116,6 +116,15 @@
                 (favoriteToggled)="onFavoriteToggle(channel, $event)"
             />
         </cdk-virtual-scroll-viewport>
+        @if (letters().length > 3) {
+            <nav class="nova-az" aria-label="Jump to letter">
+                @for (letter of letters(); track letter) {
+                    <button type="button" (click)="jumpToLetter(letter)">
+                        {{ letter }}
+                    </button>
+                }
+            </nav>
+        }
     }
 </div>
 

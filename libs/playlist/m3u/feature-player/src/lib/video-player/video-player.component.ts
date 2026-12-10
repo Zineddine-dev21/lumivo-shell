@@ -1,3 +1,4 @@
+import { NovaPhoneModeService } from '@iptvnator/workspace/shell/util';
 import { AsyncPipe, CommonModule } from '@angular/common';
 import {
     Component,
@@ -288,6 +289,41 @@ export class VideoPlayerComponent
             : '';
     });
     readonly channels = this.store.selectSignal(selectChannels);
+
+    // ── NOVA phone: view switcher + group chips above the channel list ──
+    readonly nova = inject(NovaPhoneModeService);
+    readonly novaViews = [
+        { id: 'all', label: 'All' },
+        { id: 'groups', label: 'Groups' },
+        { id: 'favorites', label: 'Favorites' },
+        { id: 'recent', label: 'Recent' },
+    ] as const;
+    readonly novaGroup = signal<string | null>(null);
+    readonly novaGroups = computed(() => {
+        const groups = new Set<string>();
+        for (const c of this.channels() as Channel[]) {
+            const g = c.group?.title?.trim();
+            if (g) groups.add(g);
+        }
+        return [...groups].sort((a, b) => a.localeCompare(b));
+    });
+    /** Channels handed to the list; a chosen group chip narrows "All". */
+    readonly sidebarChannels = computed(() => {
+        const all = this.channels() as Channel[];
+        const group = this.novaGroup();
+        if (!group || !this.nova.active() || this.activeView() !== 'all') {
+            return all;
+        }
+        return all.filter((c) => c.group?.title?.trim() === group);
+    });
+
+    openNovaView(view: string): void {
+        this.novaGroup.set(null);
+        void this.router.navigate(['..', view], {
+            relativeTo: this.activatedRoute,
+            queryParamsHandling: 'preserve',
+        });
+    }
     readonly channelsLoading = this.store.selectSignal(selectChannelsLoading);
     readonly activePlaylistRecentItems = computed(
         () => this.playlistContext.activePlaylist()?.recentlyViewed ?? []

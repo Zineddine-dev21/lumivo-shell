@@ -46,7 +46,11 @@ export class NovaHomeComponent {
         return (title ?? '?').trim().charAt(0).toUpperCase();
     }
 
-    openRecent(item: GlobalRecentItem): void {
+    openRecent(): void {
+        void this.router.navigate(['/workspace', 'global-recent']);
+    }
+
+    resume(item: GlobalRecentItem): void {
         void this.router.navigate(this.data.getRecentItemLink(item), {
             state: this.data.getRecentItemDetailNavigationState(item),
         });

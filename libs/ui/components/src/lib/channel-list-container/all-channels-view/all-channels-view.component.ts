@@ -1,5 +1,5 @@
 import { ChannelScrollFocusDirective } from '../../channel-scroll-focus/channel-scroll-focus.directive';
-import { ScrollingModule } from '@angular/cdk/scrolling';
+import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
 
 import {
     ChangeDetectionStrategy,
@@ -178,6 +178,35 @@ export class AllChannelsViewComponent {
             )
         );
     });
+
+    readonly viewport = viewChild(CdkVirtualScrollViewport);
+
+    /**
+     * A–Z jump rail (phone only, shown by CSS): each letter maps to the first
+     * row of the displayed list that starts with it; `#` collects the rest.
+     */
+    readonly letterIndex = computed(() => {
+        const index = new Map<string, number>();
+        const list = this.filteredChannels();
+        for (let i = 0; i < list.length; i++) {
+            const first = (list[i]?.name ?? '').trim().charAt(0);
+            const letter = /\p{L}/u.test(first)
+                ? first.toLocaleUpperCase()
+                : '#';
+            if (!index.has(letter)) index.set(letter, i);
+        }
+        return index;
+    });
+    readonly letters = computed(() =>
+        [...this.letterIndex().keys()].sort((a, b) =>
+            a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b)
+        )
+    );
+
+    jumpToLetter(letter: string): void {
+        const i = this.letterIndex().get(letter);
+        if (i !== undefined) this.viewport()?.scrollToIndex(i);
+    }
 
     /** Resolves the EPG lookup key the side-car map is keyed by. */
     getChannelEpgKey(channel: Channel): string {

@@ -292,3 +292,15 @@ app-workspace-shell-context-sidebar {
         grid-row: 4;
     }
 }
+
+// NOVA landscape phone: video apps give the screen to the content.
+@media (orientation: landscape) and (max-height: 500px) {
+    .workspace-shell.nova-phone {
+        grid-template-rows: 0 minmax(0, 1fr) auto 0;
+
+        app-workspace-shell-header,
+        .nova-tab-bar {
+            display: none;
+        }
+    }
+}

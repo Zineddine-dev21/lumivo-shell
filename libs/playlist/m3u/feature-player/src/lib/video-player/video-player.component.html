@@ -33,9 +33,46 @@
             <mat-icon>chevron_left</mat-icon>
         </button>
     }
+    @if (nova.active()) {
+        <div class="nova-bar">
+            <div class="nova-seg" role="tablist">
+                @for (v of novaViews; track v.id) {
+                    <button
+                        type="button"
+                        role="tab"
+                        [class.on]="activeView() === v.id"
+                        [attr.aria-selected]="activeView() === v.id"
+                        (click)="openNovaView(v.id)"
+                    >
+                        {{ v.label }}
+                    </button>
+                }
+            </div>
+            @if (activeView() === 'all' && novaGroups().length > 1) {
+                <div class="nova-chips">
+                    <button
+                        type="button"
+                        [class.on]="novaGroup() === null"
+                        (click)="novaGroup.set(null)"
+                    >
+                        All
+                    </button>
+                    @for (g of novaGroups(); track g) {
+                        <button
+                            type="button"
+                            [class.on]="novaGroup() === g"
+                            (click)="novaGroup.set(g)"
+                        >
+                            {{ g }}
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    }
     @defer (on immediate) {
         <app-sidebar
-            [channels]="(channels$ | async)!"
+            [channels]="sidebarChannels()"
             [channelsLoading]="channelsLoading()"
             [activeView]="activeView()"
             [sidebarWidth]="sidebarWidth()"

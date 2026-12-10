@@ -2,7 +2,9 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { getAndroidShellControls } from '@iptvnator/services';
 
-const PHONE_QUERY = '(max-width: 640px)';
+// Portrait phones, plus landscape phones (short window, wide but low).
+const PHONE_QUERY =
+    '(max-width: 640px), (orientation: landscape) and (max-height: 500px)';
 
 /**
  * True when the NOVA phone interface should replace the desktop-style

@@ -196,7 +196,10 @@ export const routes: Routes = [
                     {
                         path: '',
                         pathMatch: 'full',
-                        redirectTo: 'general',
+                        loadComponent: () =>
+                            import('./nova-settings-home.component').then(
+                                (c) => c.NovaSettingsHomeComponent
+                            ),
                     },
                     {
                         // One routed component for every section: the same

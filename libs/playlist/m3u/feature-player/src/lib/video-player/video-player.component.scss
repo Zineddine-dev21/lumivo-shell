@@ -166,3 +166,113 @@
         }
     }
 }
+
+.nova-bar {
+    flex: none;
+    padding: 10px 12px 6px;
+    font-family: var(--app-font-family, Inter, sans-serif);
+}
+
+.nova-seg {
+    display: flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 14px;
+    background: var(--nova-surface, #14161c);
+
+    button {
+        flex: 1;
+        min-height: 36px;
+        border: 0;
+        border-radius: 11px;
+        background: transparent;
+        color: var(--nova-muted, #9aa0ad);
+        font: 600 13px/1 inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+
+        &.on {
+            background: var(--nova-raised, #1f232c);
+            color: var(--nova-text, #f4f5f7);
+        }
+    }
+}
+
+.nova-chips {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    button {
+        flex: none;
+        height: 36px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 18px;
+        background: var(--nova-surface, #14161c);
+        color: var(--nova-muted, #9aa0ad);
+        font: 600 13px/1 inherit;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &.on {
+            background: var(--nova-gold, #ffb547);
+            color: #1a1205;
+        }
+    }
+}
+
+// NOVA phone player: 16:9 video on top, list below (portrait); video fills the
+// window in landscape and the list moves into the player's channel panel.
+:host-context(html.nova-phone) {
+    &.has-active-channel {
+        .content-container {
+            height: auto;
+            flex: none;
+            overflow: hidden;
+        }
+
+        .video-player {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            flex: none;
+            min-height: 0;
+        }
+
+        .sidebar {
+            flex: 1;
+            height: auto;
+            min-height: 0;
+        }
+
+        .epg {
+            display: none;
+        }
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    :host-context(html.nova-phone) {
+        &.has-active-channel {
+            .sidebar {
+                display: none;
+            }
+
+            .content-container {
+                flex: 1;
+                height: 100%;
+            }
+
+            .video-player {
+                aspect-ratio: auto;
+                height: 100%;
+            }
+        }
+    }
+}

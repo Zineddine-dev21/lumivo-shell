@@ -16,10 +16,13 @@
     } @else {
         @if (continueItems().length) {
             <section>
-                <h2>Continue watching</h2>
+                <div class="nh-head">
+                    <h2>Continue watching</h2>
+                    <button type="button" class="nh-more" (click)="openRecent()">See all</button>
+                </div>
                 <div class="nh-rail">
                     @for (item of continueItems(); track item.playlist_id + '/' + item.id) {
-                        <button type="button" class="nh-card" (click)="openRecent(item)">
+                        <button type="button" class="nh-card" (click)="resume(item)">
                             <span class="nh-poster">
                                 @if (item.poster_url) {
                                     <img [src]="item.poster_url" alt="" loading="lazy" />

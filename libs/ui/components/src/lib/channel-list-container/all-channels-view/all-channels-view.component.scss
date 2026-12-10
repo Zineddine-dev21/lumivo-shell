@@ -95,3 +95,48 @@
 @include bp.width-below(phone) {
     /* Mobile responsive tweaks if needed */
 }
+
+// NOVA phone: A–Z jump rail along the right edge.
+.channel-list {
+    position: relative;
+}
+
+.nova-az {
+    display: none;
+}
+
+:host-context(html.nova-phone) {
+    .nova-az {
+        position: absolute;
+        right: 2px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        max-height: 92%;
+        overflow: hidden;
+        padding: 4px 0;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--nova-surface, #14161c) 82%, transparent);
+
+        button {
+            all: unset;
+            box-sizing: border-box;
+            width: 22px;
+            min-height: 16px;
+            flex: 1 1 0;
+            display: grid;
+            place-items: center;
+            font: 700 10px/1 var(--app-font-family, Inter, sans-serif);
+            color: var(--nova-gold, #ffb547);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+    }
+
+    .scroll-viewport ::ng-deep .cdk-virtual-scroll-content-wrapper {
+        padding-right: 26px;
+        box-sizing: border-box;
+    }
+}
