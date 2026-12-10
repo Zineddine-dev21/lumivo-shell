@@ -452,7 +452,7 @@ try {
     await page.goto(new URL('/', page.url()).href);
     await page.getByRole('button', { name: 'Add playlist' }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('radio', { name: /Stalker portal/i }).click();
+    await dialog.getByRole('radio', { name: /Portal/i }).click();
     await dialog.locator('input#title').fill('Synthetic Media3 portal');
     await dialog
         .locator('input#portalUrl')

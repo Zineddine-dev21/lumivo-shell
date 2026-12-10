@@ -214,7 +214,7 @@ try {
     await page.goto(new URL('/', page.url()).href);
     await page.getByRole('button', { name: 'Add playlist' }).click();
     const dialog = page.getByRole('dialog');
-    await dialog.getByRole('radio', { name: /Raw m3u text/i }).click();
+    await dialog.getByRole('radio', { name: /Paste text/i }).click();
     await dialog.getByLabel('Insert m3u(8) playlist as text').fill(playlist);
     await Promise.all([
         page.waitForURL(/\/workspace\/playlists\/.+\/all$/),

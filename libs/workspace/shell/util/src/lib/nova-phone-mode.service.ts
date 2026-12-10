@@ -31,8 +31,16 @@ export class NovaPhoneModeService {
         };
         update();
         mql?.addEventListener?.('change', update);
-        // The shell bridge can register after first paint.
-        win?.setTimeout(update, 400);
+        // The shell bridge registers after the page starts: re-check for a
+        // few seconds until it appears (a plain browser never gets one).
+        let tries = 0;
+        const poll = () => {
+            update();
+            if (!this.active() && !this.forced && ++tries < 40) {
+                win?.setTimeout(poll, 250);
+            }
+        };
+        win?.setTimeout(poll, 250);
         effect(() => {
             this.document.documentElement.classList.toggle(
                 'nova-phone',
