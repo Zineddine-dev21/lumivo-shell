@@ -138,7 +138,7 @@ await expect(materialDialog).toBeVisible();
 await expect.poll(async () => (await state()).scope).toBe('overlay');
 
 console.log('3. fill the Xtream form');
-check(await page.evaluate(() => /Xtream/i.test((document.querySelector('.apd-method.active') || {}).textContent || '')), 'method "Xtream credentials" preselected by the "Add Xtream" card');
+check(await page.evaluate(() => /Account login/i.test((document.querySelector('.apd-method.active') || {}).textContent || '')), 'method "Account login" (Xtream) preselected by the "Add Xtream" card');
 const fields = [
     [/title|titre/i, 'Mock portal'],
     [/server|serveur|url/i, PROVIDER],
